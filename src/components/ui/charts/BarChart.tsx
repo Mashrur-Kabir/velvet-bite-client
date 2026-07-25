@@ -10,9 +10,10 @@ export default function BarChart({
   data?: Bar[];
   ariaLabel?: string;
 }) {
-  const [tooltip, setTooltip] = useState<{ visible: boolean; text: string }>(
-    { visible: false, text: "" },
-  );
+  const [tooltip, setTooltip] = useState<{ visible: boolean; text: string }>({
+    visible: false,
+    text: "",
+  });
 
   return (
     <div className="chart-bar">

@@ -2,7 +2,7 @@ import React from "react";
 import { vi, describe, it, expect, beforeEach } from "vitest";
 
 // Mock the publicService module used by the meals page
-vi.mock("@/services/publicServices/public.service", () => ({
+vi.mock("../src/services/publicServices/public.service", () => ({
   publicService: {
     getCategories: vi.fn(async () => ({ data: [] })),
     getMeals: vi.fn(async (params: any) => ({
@@ -17,7 +17,8 @@ vi.mock("@/services/publicServices/public.service", () => ({
   },
 }));
 
-import MealsPage from "@/app/(commonLayouts)/meals/page";
+import MealsPage from "../src/app/(commonLayouts)/meals/page";
+import { publicService } from "../src/services/publicServices/public.service";
 
 describe("Meals page server data fetching", () => {
   beforeEach(() => {
@@ -28,9 +29,6 @@ describe("Meals page server data fetching", () => {
     const searchParams = Promise.resolve({ search: "salad", page: 2 });
     await MealsPage({ searchParams } as any);
 
-    const {
-      publicService,
-    } = require("@/services/publicServices/public.service");
     expect(publicService.getMeals).toHaveBeenCalled();
     const calledWith = publicService.getMeals.mock.calls[0][0];
     expect(calledWith.search).toBe("salad");

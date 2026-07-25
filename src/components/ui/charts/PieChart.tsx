@@ -10,9 +10,10 @@ export default function PieChart({
   data?: Slice[];
   ariaLabel?: string;
 }) {
-  const [tooltip, setTooltip] = useState<{ visible: boolean; text: string }>(
-    { visible: false, text: "" },
-  );
+  const [tooltip, setTooltip] = useState<{ visible: boolean; text: string }>({
+    visible: false,
+    text: "",
+  });
 
   const total = data.reduce((s, d) => s + d.value, 0) || 1;
 

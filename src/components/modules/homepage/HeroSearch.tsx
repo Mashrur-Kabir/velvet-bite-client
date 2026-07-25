@@ -16,7 +16,8 @@ export function HeroSearch() {
     // Use URLSearchParams for robust query string building
     const params = new URLSearchParams();
     if (term.trim()) {
-      params.set("searchTerm", term.trim());
+      // Normalized param name: `search` (repo-wide)
+      params.set("search", term.trim());
       router.push(`/meals?${params.toString()}`);
     } else {
       router.push("/meals");
@@ -38,7 +39,7 @@ export function HeroSearch() {
           value={term}
           onChange={(e) => setTerm(e.target.value)}
           autoComplete="off"
-          placeholder="Search for meals or restaurants..."
+          placeholder="Search for meals..."
           className="border-none bg-transparent text-[#F3E9DC] placeholder:text-[#F3E9DC]/60 focus-visible:ring-0 text-lg h-full"
         />
       </div>

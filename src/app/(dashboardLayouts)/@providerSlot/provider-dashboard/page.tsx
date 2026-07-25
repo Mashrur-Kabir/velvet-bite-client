@@ -94,11 +94,19 @@ export default async function ProviderDashboardPage() {
       /* ignore malformed dates */
     }
   });
-  const salesSeries = Array.from(salesMap.entries()).map(([x, y]) => ({ x, y }));
+  const salesSeries = Array.from(salesMap.entries()).map(([x, y]) => ({
+    x,
+    y,
+  }));
 
   const statusMap = new Map<string, number>();
-  orders.forEach((o) => statusMap.set(o.status, (statusMap.get(o.status) || 0) + 1));
-  const orderCounts = Array.from(statusMap.entries()).map(([label, value]) => ({ label, value }));
+  orders.forEach((o) =>
+    statusMap.set(o.status, (statusMap.get(o.status) || 0) + 1),
+  );
+  const orderCounts = Array.from(statusMap.entries()).map(([label, value]) => ({
+    label,
+    value,
+  }));
 
   const revenueByCategory = [{ label: "All", value: totalRevenue }];
 

@@ -1,5 +1,8 @@
 import { IMealFilter } from "@/types/moduleTypes/meal.type";
 import MealCard from "@/components/modules/public/MealCard";
+import MealsFilterBar from "@/components/modules/public/MealsFilterBar";
+import Pagination from "@/components/ui/Pagination";
+import { Skeleton } from "@/components/ui/skeleton";
 import { publicService } from "@/services/publicServices/public.service";
 import { ChevronLeft, Utensils, Filter } from "lucide-react";
 import Link from "next/link";
@@ -122,10 +125,32 @@ export default async function MealsPage({ searchParams }: Props) {
 
           {/* --- MAIN: MEALS GRID --- */}
           <main className="lg:col-span-9">
+            <div className="mb-6">
+              <MealsFilterBar />
+            </div>
+
             {meals.length > 0 ? (
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-stretch">
-                {meals.map((meal) => (
-                  <MealCard key={meal.id} meal={meal} />
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-stretch">
+                  {meals.map((meal) => (
+                    <MealCard key={meal.id} meal={meal} />
+                  ))}
+                </div>
+
+                <div className="flex justify-center">
+                  <Pagination
+                    page={mealsRes.meta?.page || 1}
+                    totalPages={mealsRes.meta?.totalPages || 1}
+                  />
+                </div>
+              </>
+            ) : mealsRes.meta && mealsRes.meta.total > 0 ? (
+              // If meta reports results but data not present yet, show skeletons to avoid layout jumps
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <div key={i} className="h-64">
+                    <Skeleton className="h-full" />
+                  </div>
                 ))}
               </div>
             ) : (

@@ -24,7 +24,13 @@ export default function DashboardCharts({
       <section
         role="region"
         aria-label="Chart data summary"
-        style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
+        style={{
+          position: "absolute",
+          left: -9999,
+          width: 1,
+          height: 1,
+          overflow: "hidden",
+        }}
       >
         <h4>Chart Data Summary</h4>
         <p>Summarized chart data for screen readers.</p>

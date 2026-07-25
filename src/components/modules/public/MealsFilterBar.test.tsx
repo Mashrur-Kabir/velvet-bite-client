@@ -3,8 +3,9 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { vi, describe, it, expect, beforeEach } from "vitest";
 
 // Mock the Next router used by the component
+const pushMock = vi.fn();
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: pushMock }),
 }));
 
 // Component under test (expected to be created by implementation)
@@ -28,9 +29,8 @@ describe("MealsFilterBar", () => {
     fireEvent.submit(form as HTMLFormElement);
 
     // Router push should have been called at least once with a query containing 'search=salad'
-    const { useRouter } = require("next/navigation");
-    const push = useRouter().push as any;
-    const calledWith = push.mock.calls.flat().join(" ");
+    expect(pushMock).toHaveBeenCalled();
+    const calledWith = pushMock.mock.calls.flat().join(" ");
     expect(calledWith).toMatch(/search=salad/);
   });
 
@@ -41,9 +41,8 @@ describe("MealsFilterBar", () => {
     const select = screen.getByLabelText(/page size|per page|limit/i);
     fireEvent.change(select, { target: { value: "24" } });
 
-    const { useRouter } = require("next/navigation");
-    const push = useRouter().push as any;
-    const calledWith = push.mock.calls.flat().join(" ");
+    expect(pushMock).toHaveBeenCalled();
+    const calledWith = pushMock.mock.calls.flat().join(" ");
     expect(calledWith).toMatch(/limit=24|perPage=24/);
   });
 });

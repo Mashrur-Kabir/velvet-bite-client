@@ -23,9 +23,15 @@ describe("DashboardCharts composition (spec-driven)", () => {
     render(<DashboardCharts {...mockProps} />);
 
     // Ensure each chart's accessible SVG is present
-    expect(screen.getByRole("img", { name: /sales over time/i })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /orders by status/i })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /revenue by category/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /sales over time/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /orders by status/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /revenue by category/i }),
+    ).toBeInTheDocument();
 
     // Hidden data table summary (aria-hidden=false on a visually-hidden element)
     const summary = screen.getByRole("region", { name: /chart data summary/i });
