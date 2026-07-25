@@ -17,6 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import ProviderCardDashboard from "@/components/modules/user/provider/ProviderCardDashboard";
 import Link from "next/link";
 import { format } from "date-fns";
+import DashboardCharts from "@/components/modules/dashboard/DashboardCharts";
 
 export default async function ProviderDashboardPage() {
   // 1. Parallel Data Acquisition
@@ -82,6 +83,24 @@ export default async function ProviderDashboardPage() {
       color: provider.isActive ? "text-primary" : "text-rose-500",
     },
   ];
+
+  // Lightweight aggregations for charts (frontend-side)
+  const salesMap = new Map<string, number>();
+  orders.forEach((o) => {
+    try {
+      const d = new Date(o.createdAt).toISOString().slice(0, 10);
+      salesMap.set(d, (salesMap.get(d) || 0) + (o.totalAmount || 0));
+    } catch (e) {
+      /* ignore malformed dates */
+    }
+  });
+  const salesSeries = Array.from(salesMap.entries()).map(([x, y]) => ({ x, y }));
+
+  const statusMap = new Map<string, number>();
+  orders.forEach((o) => statusMap.set(o.status, (statusMap.get(o.status) || 0) + 1));
+  const orderCounts = Array.from(statusMap.entries()).map(([label, value]) => ({ label, value }));
+
+  const revenueByCategory = [{ label: "All", value: totalRevenue }];
 
   return (
     <div className="max-w-7xl mx-auto space-y-10 pb-20 px-6">
@@ -257,6 +276,14 @@ export default async function ProviderDashboardPage() {
                   Metrics are synchronized in real-time as your kitchen
                   processes orders.
                 </p>
+              </div>
+
+              <div className="pt-6">
+                <DashboardCharts
+                  salesSeries={salesSeries}
+                  orderCounts={orderCounts}
+                  revenueByCategory={revenueByCategory}
+                />
               </div>
             </Card>
           </section>
