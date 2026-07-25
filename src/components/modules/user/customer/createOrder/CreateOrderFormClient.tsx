@@ -104,8 +104,8 @@ export default function CreateOrderFormClient({ providers, allMeals }: Props) {
   });
 
   return (
-    <Card className="border-caramel/10 bg-[#2D1B16]/40 backdrop-blur-xl shadow-3xl rounded-[2.5rem] overflow-hidden">
-      <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-caramel to-transparent opacity-50" />
+    <Card className="border-primary/10 bg-card/40 backdrop-blur-xl shadow-3xl rounded-[2.5rem] overflow-hidden">
+      <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-50" />
       <CardContent className="p-10">
         <form
           onSubmit={(e) => {
@@ -137,7 +137,7 @@ export default function CreateOrderFormClient({ providers, allMeals }: Props) {
                     form.setFieldValue("items", [{ mealId: "", quantity: 1 }]);
                   }}
                 >
-                  <SelectTrigger className="bg-black/20 border-caramel/10 rounded-2xl h-14 text-cream focus:ring-caramel/20">
+                  <SelectTrigger className="bg-background/10 border-primary/10 rounded-2xl h-14 text-foreground focus:ring-primary/20">
                     <SelectValue>
                       {/* Refined Logic:
           1. If no providers exist, show "No kitchens..."
@@ -153,13 +153,13 @@ export default function CreateOrderFormClient({ providers, allMeals }: Props) {
                     </SelectValue>
                   </SelectTrigger>
 
-                  <SelectContent className="bg-[#2D1B16] border-caramel/20 text-cream rounded-2xl">
+                  <SelectContent className="bg-card border-primary/20 text-foreground rounded-2xl">
                     {providers.length > 0 ? (
                       providers.map((p) => (
                         <SelectItem
                           key={p.id}
                           value={p.id}
-                          className="focus:bg-caramel focus:text-brownie"
+                          className="focus:bg-primary focus:text-card"
                         >
                           {p.name}
                         </SelectItem>
@@ -168,7 +168,7 @@ export default function CreateOrderFormClient({ providers, allMeals }: Props) {
                       <SelectItem
                         value="none"
                         disabled
-                        className="text-cream/60 italic py-4"
+                        className="text-foreground/60 italic py-4"
                       >
                         We&apos;re currently refining our kitchen list. Check
                         back soon!
@@ -192,8 +192,8 @@ export default function CreateOrderFormClient({ providers, allMeals }: Props) {
                     <>
                       {/* --- STEP 2: DYNAMIC MEAL LIST --- */}
                       <div className="space-y-6">
-                        <div className="flex items-center justify-between border-caramel/5 pb-2">
-                          <div className="flex items-center gap-2 text-caramel">
+                        <div className="flex items-center justify-between border-primary/5 pb-2">
+                          <div className="flex items-center gap-2 text-primary">
                             <Utensils size={16} />
                             <span className="text-[10px] uppercase tracking-[0.3em] font-bold">
                               Step 02: Menu Selection

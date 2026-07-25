@@ -207,8 +207,8 @@ const Navbar = ({ className }: { className?: string }) => {
                         asChild
                         className={cn(
                           "relative group inline-flex h-10 w-max items-center justify-center px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors",
-                          "hover:!bg-transparent focus:!bg-transparent active:!bg-transparent text-muted-foreground hover:text-primary",
-                          "after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:h-[1px] after:bg-primary after:transition-all after:duration-500",
+                          "hover:bg-transparent! focus:bg-transparent! active:bg-transparent! text-muted-foreground hover:text-primary",
+                          "after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:h-px after:bg-primary after:transition-all after:duration-500",
                           pathname.includes("dashboard")
                             ? "text-primary after:w-full"
                             : "after:w-0 hover:after:w-full",
@@ -232,7 +232,7 @@ const Navbar = ({ className }: { className?: string }) => {
               onClick={() =>
                 setTheme(resolvedTheme === "dark" ? "light" : "dark")
               }
-              className="rounded-xl border-caramel/20"
+              className="rounded-xl border-border/20"
               aria-label="Toggle theme"
             >
               {resolvedTheme === "dark" ? (
@@ -268,16 +268,16 @@ const Navbar = ({ className }: { className?: string }) => {
                   <Button
                     variant="outline"
                     size="icon"
-                    className="rounded-xl border-caramel/20"
+                    className="rounded-xl border-border/20"
                   >
                     <Menu className="size-5" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent
                   side="right"
-                  className="bg-background border-l border-caramel/10 px-5"
+                  className="bg-background border-l border-border/10 px-5"
                 >
-                  <SheetHeader className="mb-8 border-b border-caramel/5 pb-4">
+                  <SheetHeader className="mb-8 border-b border-border/5 pb-4">
                     <Image
                       src={logo.src}
                       alt={logo.alt}
@@ -295,10 +295,10 @@ const Navbar = ({ className }: { className?: string }) => {
                         <Link
                           href={getDashboardUrl()}
                           className={cn(
-                            "text-[10px] uppercase tracking-[0.3em] font-black py-4 block transition-colors hover:text-cream",
+                            "text-[10px] uppercase tracking-[0.3em] font-black py-4 block transition-colors hover:text-primary",
                             pathname.includes("dashboard")
                               ? "text-primary"
-                              : "text-cream/60",
+                              : "text-muted-foreground/70",
                           )}
                         >
                           Go to Dashboard
@@ -306,14 +306,14 @@ const Navbar = ({ className }: { className?: string }) => {
                       )}
                     </Accordion>
 
-                    <div className="flex flex-col gap-3 pt-6 border-t border-caramel/10">
+                    <div className="flex flex-col gap-3 pt-6 border-t border-border/10">
                       {!user ? (
                         <AuthButtons className="flex-col items-stretch w-full gap-3" />
                       ) : (
                         <Button
                           variant="outline"
                           onClick={handleSignOut}
-                          className="w-full h-12 rounded-full border-cream/10 bg-transparent text-cream/60 hover:bg-cream hover:text-[#2D1B16] hover:border-cream transition-all duration-300 active:scale-95 font-bold uppercase tracking-[0.2em] text-[10px] group"
+                          className="w-full h-12 rounded-full border-border/10 bg-transparent text-muted-foreground/70 hover:bg-primary/10 hover:text-primary hover:border-primary transition-all duration-300 active:scale-95 font-bold uppercase tracking-[0.2em] text-[10px] group"
                         >
                           <LogOut className="mr-2 size-4 group-hover:-translate-x-0.5 transition-transform duration-300" />
                           <span>Sign Out</span>
@@ -340,7 +340,7 @@ const renderMenuItem = (item: MenuItem, pathname: string) => {
           className={cn(
             "text-[10px] font-bold uppercase tracking-[0.2em] bg-transparent transition-all",
             // FIX 2: Kill extra borders and Persistent BG on triggers
-            "hover:!bg-transparent focus:!bg-transparent data-[state=open]:!bg-transparent border-none focus:ring-0",
+            "hover:bg-transparent! focus:bg-transparent! data-[state=open]:bg-transparent! border-none focus:ring-0",
             isActive
               ? "text-primary"
               : "text-muted-foreground hover:text-primary",
@@ -349,7 +349,7 @@ const renderMenuItem = (item: MenuItem, pathname: string) => {
           {item.title}
         </NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul className="grid w-80 gap-3 p-4 bg-card border border-caramel/10 rounded-2xl shadow-2xl">
+          <ul className="grid w-80 gap-3 p-4 bg-card border border-border/10 rounded-2xl shadow-2xl">
             {item.items.map((subItem) => (
               <NavigationMenuLink asChild key={subItem.title}>
                 <SubMenuLink item={subItem} />
@@ -367,8 +367,8 @@ const renderMenuItem = (item: MenuItem, pathname: string) => {
         className={cn(
           "relative group inline-flex h-10 w-max items-center justify-center px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors",
           // FIX 1: Kill persistent active/focus background
-          "hover:!bg-transparent focus:!bg-transparent active:!bg-transparent text-muted-foreground hover:text-primary",
-          "after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:h-[1px] after:bg-primary after:transition-all after:duration-500",
+          "hover:bg-transparent! focus:bg-transparent! active:bg-transparent! text-muted-foreground hover:text-primary",
+          "after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:h-px after:bg-primary after:transition-all after:duration-500",
           pathname === item.url
             ? "text-primary after:w-full"
             : "after:w-0 hover:after:w-full",
@@ -387,7 +387,7 @@ const renderMobileMenuItem = (item: MenuItem, pathname: string) => {
         <AccordionTrigger className="text-[11px] uppercase tracking-[0.2em] py-4 font-black hover:text-primary">
           {item.title}
         </AccordionTrigger>
-        <AccordionContent className="flex flex-col gap-1 pl-4 border-l border-caramel/10 ml-2">
+        <AccordionContent className="flex flex-col gap-1 pl-4 border-l border-border/10 ml-2">
           {item.items.map((subItem) => (
             <Link
               key={subItem.title}
@@ -432,7 +432,7 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
         {item.icon}
       </div>
       <div>
-        <div className="text-[11px] uppercase tracking-wider font-bold text-cream group-hover:text-primary transition-colors">
+        <div className="text-[11px] uppercase tracking-wider font-bold text-muted-foreground group-hover:text-primary transition-colors">
           {item.title}
         </div>
         {item.description && (

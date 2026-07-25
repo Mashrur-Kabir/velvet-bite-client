@@ -19,7 +19,7 @@ export default function MealCard({ meal }: { meal: IMeal }) {
       <Link
         href={`/meals/${meal.id}`}
         /* Added 'force-hardware-acceleration' classes to the parent container too */
-        className="group flex flex-col h-full border border-caramel/10 rounded-[1.5rem] overflow-hidden bg-[#2D1B16]/40 backdrop-blur-md transition-all duration-500 hover:border-caramel/30 hover:shadow-[0_15px_30px_rgba(0,0,0,0.3)] isolation-isolate transform-gpu"
+        className="group flex flex-col h-full border border-border/10 rounded-[1.5rem] overflow-hidden bg-card/50 backdrop-blur-md transition-all duration-500 hover:border-border/30 hover:shadow-[0_15px_30px_rgba(0,0,0,0.3)] isolation-isolate transform-gpu"
       >
         {/* Visual Anchor */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[2.5rem]">
@@ -38,9 +38,9 @@ export default function MealCard({ meal }: { meal: IMeal }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0D]/80 via-transparent to-transparent opacity-60 pointer-events-none" />
 
           {/* Rating Badge */}
-          <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#1A0F0D]/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-caramel/20 z-10">
-            <Star className="size-3 fill-caramel text-caramel" />
-            <span className="text-[10px] font-bold text-cream">
+          <div className="absolute top-3 right-3 flex items-center gap-1 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-border/20 z-10">
+            <Star className="size-3 fill-primary text-primary" />
+            <span className="text-[10px] font-bold text-foreground">
               {meal.avgRating}
             </span>
           </div>
@@ -49,29 +49,29 @@ export default function MealCard({ meal }: { meal: IMeal }) {
         {/* Content Section */}
         <div className="flex flex-col flex-1 p-5 space-y-2">
           <div className="space-y-0.5">
-            <p className="text-[9px] uppercase tracking-[0.25em] font-serif text-caramel/60">
+            <p className="text-[9px] uppercase tracking-[0.25em] font-serif text-muted-foreground/70">
               {meal.category.name}
             </p>
-            <h3 className="text-lg font-serif font-bold text-primary group-hover:text-cream transition-colors line-clamp-1">
+            <h3 className="text-lg font-serif font-bold text-primary group-hover:text-primary-foreground transition-colors line-clamp-1">
               {meal.name}
             </h3>
           </div>
 
-          <p className="text-xs text-cream/60 line-clamp-2 italic font-light leading-relaxed flex-1">
+          <p className="text-xs text-muted-foreground/70 line-clamp-2 italic font-light leading-relaxed flex-1">
             {meal.description}
           </p>
 
           <div className="pt-3 flex justify-between items-center border-t border-caramel/5">
             <div className="flex flex-col">
-              <span className="text-[8px] uppercase text-caramel/30 font-bold tracking-widest">
+              <span className="text-[8px] uppercase text-muted-foreground/60 font-bold tracking-widest">
                 Price
               </span>
-              <span className="text-lg font-bold text-cream">
+              <span className="text-lg font-bold text-foreground">
                 ${meal.price.toFixed(2)}
               </span>
             </div>
 
-            <div className="size-9 rounded-full bg-caramel/10 flex items-center justify-center text-caramel transition-all duration-300 group-hover:bg-caramel group-hover:text-brownie">
+            <div className="size-9 rounded-full bg-primary/10 flex items-center justify-center text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </div>
           </div>

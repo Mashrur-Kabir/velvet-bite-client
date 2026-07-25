@@ -23,7 +23,7 @@ export default function AllOrderCard({ order }: { order: IOrder }) {
       <div className="flex flex-col xl:flex-row justify-between gap-8">
         <div className="flex-1 space-y-6">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-xl font-serif font-bold text-cream">
+            <span className="text-xl font-serif font-bold text-foreground">
               Ref: #{order.id.slice(-6).toUpperCase()}
             </span>
             <span
@@ -31,26 +31,28 @@ export default function AllOrderCard({ order }: { order: IOrder }) {
             >
               {order.status}
             </span>
-            <span className="text-[10px] text-cream/20 flex items-center gap-1">
+            <span className="text-[10px] text-foreground/20 flex items-center gap-1">
               <Clock size={12} />{" "}
               {format(new Date(order.createdAt), "MMM d, hh:mm a")}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="flex items-center gap-3 text-sm text-cream/60">
+            <div className="flex items-center gap-3 text-sm text-foreground/60">
               <User size={16} className="text-primary/60" />
               <span className="truncate">
-                Client: <b className="text-cream">{order.customer?.name}</b>
+                Client:{" "}
+                <b className="text-foreground">{order.customer?.name}</b>
               </span>
             </div>
-            <div className="flex items-center gap-3 text-sm text-cream/60">
+            <div className="flex items-center gap-3 text-sm text-foreground/60">
               <Store size={16} className="text-primary/60" />
               <span className="truncate">
-                Provider: <b className="text-cream">{order.provider?.name}</b>
+                Provider:{" "}
+                <b className="text-foreground">{order.provider?.name}</b>
               </span>
             </div>
-            <div className="flex items-center gap-3 text-sm text-cream/60 md:col-span-2">
+            <div className="flex items-center gap-3 text-sm text-foreground/60 md:col-span-2">
               <MapPin size={16} className="text-primary/60" />
               <span className="truncate italic">{order.deliveryAddress}</span>
             </div>
@@ -59,7 +61,7 @@ export default function AllOrderCard({ order }: { order: IOrder }) {
 
         <div className="flex flex-row xl:flex-col items-center justify-between xl:justify-center gap-4 border-t xl:border-t-0 xl:border-l border-white/5 pt-6 xl:pt-0 xl:pl-8">
           <div className="text-right xl:text-center">
-            <p className="text-[10px] uppercase font-bold tracking-widest text-cream/40">
+            <p className="text-[10px] uppercase font-bold tracking-widest text-foreground/40">
               Investment
             </p>
             <p className="text-3xl font-serif font-bold text-primary">

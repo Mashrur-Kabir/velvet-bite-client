@@ -83,12 +83,12 @@ export default function CustomerDashboard({
     >
       {/* --- WELCOME HERO --- */}
       <motion.section variants={itemVariants}>
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-brownie p-8 md:p-12 text-cream shadow-2xl">
+        <div className="relative overflow-hidden rounded-[2.5rem] bg-card/80 p-8 md:p-12 text-foreground shadow-2xl">
           <div className="relative z-10">
             <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">
               Bon Appétit, {userName}!
             </h1>
-            <p className="text-cream/80 text-lg mb-8 max-w-lg leading-relaxed">
+            <p className="text-foreground/80 text-lg mb-8 max-w-lg leading-relaxed">
               Ready for your next culinary adventure? Explore fresh flavors from
               the best kitchens in the community.
             </p>
@@ -114,19 +114,19 @@ export default function CustomerDashboard({
               <Button
                 asChild
                 variant="outline"
-                className="relative rounded-full px-8 py-6 border-cream/20 text-cream hover:border-amber-400 hover:bg-transparent group transition-all duration-500 overflow-hidden"
+                className="relative rounded-full px-8 py-6 border-border/20 text-foreground hover:border-primary hover:bg-transparent group transition-all duration-500 overflow-hidden"
               >
                 <Link href="/dashboard/my-orders">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cream/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   <span className="relative z-10 flex items-center gap-2">
                     Track Orders
-                    <div className="size-1.5 rounded-full bg-amber-400 group-hover:animate-ping" />
+                    <div className="size-1.5 rounded-full bg-primary group-hover:animate-ping" />
                   </span>
                 </Link>
               </Button>
             </div>
           </div>
-          <Utensils className="absolute -right-16 -bottom-16 size-80 text-cream/5 -rotate-12" />
+          <Utensils className="absolute -right-16 -bottom-16 size-80 text-foreground/5 -rotate-12" />
         </div>
       </motion.section>
 
@@ -145,7 +145,7 @@ export default function CustomerDashboard({
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-[0.2em] mb-1">
                   {stat.title}
                 </p>
-                <h3 className="text-3xl font-bold text-brownie dark:text-cream">
+                <h3 className="text-3xl font-bold text-foreground">
                   {stat.value}
                 </h3>
               </div>

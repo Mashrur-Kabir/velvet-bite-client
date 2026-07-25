@@ -86,8 +86,8 @@ export default function UpdateCustomerProfileFormClient({
 
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="visible">
-      <Card className="border-caramel/10 bg-[#2D1B16]/40 backdrop-blur-xl shadow-2xl rounded-[2.5rem] overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-caramel to-transparent opacity-50" />
+      <Card className="border-primary/10 bg-card/40 backdrop-blur-xl shadow-2xl rounded-[2.5rem] overflow-hidden">
+        <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-50" />
         <CardContent className="p-10">
           <form
             onSubmit={(e) => {

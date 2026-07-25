@@ -19,12 +19,12 @@ export default async function OrderMealPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#1A0F0D] pt-20 pb-28">
+    <div className="min-h-screen bg-background pt-20 pb-28">
       <div className="container mx-auto px-6 space-y-12">
         {/* --- NAVIGATION: BACK BUTTON --- */}
         <Link
           href={`/meals/${id}`}
-          className="inline-flex items-center gap-2 mb-12 text-[12px] uppercase font-bold tracking-[0.3em] text-cream/40 hover:text-cream transition-all duration-300 group animate-metadata"
+          className="inline-flex items-center gap-2 mb-12 text-[12px] uppercase font-bold tracking-[0.3em] text-muted-foreground/70 hover:text-foreground transition-all duration-300 group animate-metadata"
         >
           <ChevronLeft
             size={20}

@@ -39,10 +39,22 @@ export const adminService = {
   },
 
   // 2. Get All Registered Users (Platform Stats)
-  getAllUsers: async function (): Promise<ServiceResponse<IUser[]>> {
+  getAllUsers: async function (
+    params?: Record<string, string | number | boolean | undefined>,
+  ): Promise<ServiceResponse<IUser[]>> {
     try {
       const cookieStore = await cookies();
-      const res = await fetch(`${API_URL}/users`, {
+      const url = new URL(`${API_URL}/users`);
+
+      if (params) {
+        Object.entries(params).forEach(([key, value]) => {
+          if (value !== undefined && value !== null && value !== "") {
+            url.searchParams.append(key, value.toString());
+          }
+        });
+      }
+
+      const res = await fetch(url.toString(), {
         method: "GET",
         headers: { Cookie: cookieStore.toString() },
         next: { tags: ["platform-users"] },

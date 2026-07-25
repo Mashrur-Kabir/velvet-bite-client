@@ -8,7 +8,9 @@ import { revalidateTag } from "next/cache";
 export const getAdminProfileAction = async () =>
   await adminService.getMyProfile();
 
-export const getAllUsersAction = async () => await adminService.getAllUsers();
+export const getAllUsersAction = async (
+  filters?: Record<string, string | number | boolean | undefined>,
+) => await adminService.getAllUsers(filters);
 
 export const updateAdminProfileAction = async (data: IAdminUpdatePayload) => {
   const res = await adminService.updateProfile(data);

@@ -31,7 +31,7 @@ export default function ReviewList({ reviews }: { reviews: IReview[] }) {
             placeholder="Search by user, meal or keyword..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-12 bg-background/50 border-none rounded-xl pl-12 pr-4 text-xs text-cream placeholder:text-cream/20 focus:ring-1 focus:ring-primary/30 transition-all outline-none"
+            className="w-full h-12 bg-background/50 border-none rounded-xl pl-12 pr-4 text-xs text-foreground placeholder:text-foreground/20 focus:ring-1 focus:ring-primary/30 transition-all outline-none"
           />
         </div>
         <div className="px-4 py-2 rounded-xl bg-primary/5 border border-primary/10 text-[10px] text-primary/60 font-bold uppercase tracking-widest flex items-center gap-2">

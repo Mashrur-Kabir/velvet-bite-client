@@ -2,7 +2,7 @@ import { IMealFilter } from "@/types/moduleTypes/meal.type";
 import MealCard from "@/components/modules/public/MealCard";
 import MealsFilterBar from "@/components/modules/public/MealsFilterBar";
 import Pagination from "@/components/ui/Pagination";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SkeletonGrid } from "@/components/ui/SkeletonGrid";
 import { publicService } from "@/services/publicServices/public.service";
 import { ChevronLeft, Utensils, Filter } from "lucide-react";
 import Link from "next/link";
@@ -48,7 +48,7 @@ export default async function MealsPage({ searchParams }: Props) {
     );
 
   return (
-    <div className="min-h-screen bg-[#1A0F0D] pt-5 pb-20">
+    <div className="min-h-screen bg-background pt-5 pb-20">
       <div className="container mx-auto px-6">
         {/* --- NAVIGATION: BACK BUTTON --- */}
         <Link
@@ -86,8 +86,8 @@ export default async function MealsPage({ searchParams }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           {/* --- ASIDE: TAXONOMY FILTER --- */}
           <aside className="lg:col-span-3 space-y-8">
-            <div className="p-8 bg-[#2D1B16]/30 backdrop-blur-xl border border-cream/5 rounded-[2.5rem] sticky top-32">
-              <div className="flex items-center gap-2 mb-8 text-cream">
+            <div className="p-8 bg-card/80 backdrop-blur-xl border border-border/20 rounded-[2.5rem] sticky top-32">
+              <div className="flex items-center gap-2 mb-8 text-foreground">
                 <Filter size={16} className="text-primary" />
                 <h3 className="font-bold tracking-widest uppercase text-[10px]">
                   Filter Taxonomy
@@ -100,7 +100,7 @@ export default async function MealsPage({ searchParams }: Props) {
                     className={`w-full justify-center px-6 py-3 rounded-full border border-primary/10 text-[10px] uppercase tracking-widest font-bold transition-all duration-500 ${
                       !params.category
                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                        : "bg-transparent text-cream/40 hover:text-primary hover:border-primary/40"
+                        : "bg-transparent text-muted-foreground/70 hover:text-primary hover:border-primary/40"
                     }`}
                   >
                     All Flavors
@@ -145,18 +145,11 @@ export default async function MealsPage({ searchParams }: Props) {
                 </div>
               </>
             ) : mealsRes.meta && mealsRes.meta.total > 0 ? (
-              // If meta reports results but data not present yet, show skeletons to avoid layout jumps
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {Array.from({ length: 12 }).map((_, i) => (
-                  <div key={i} className="h-64">
-                    <Skeleton className="h-full" />
-                  </div>
-                ))}
-              </div>
+              <SkeletonGrid count={12} />
             ) : (
-              <div className="py-40 text-center border border-dashed border-cream/10 rounded-[3rem] bg-black/10">
-                <Utensils className="size-12 text-cream/5 mx-auto mb-6" />
-                <p className="text-cream/20 italic font-serif text-xl">
+              <div className="py-40 text-center border border-dashed border-border/40 rounded-[3rem] bg-card/10">
+                <Utensils className="size-12 text-muted-foreground/50 mx-auto mb-6" />
+                <p className="text-muted-foreground/70 italic font-serif text-xl">
                   No culinary records found for the {params.category} category.
                 </p>
                 <Link

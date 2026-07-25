@@ -2,18 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  Facebook,
-  Instagram,
-  Twitter,
-  Mail,
-  MapPin,
-  Phone,
-  ArrowUpRight,
-  Github,
-  Linkedin,
-} from "lucide-react";
+import { Facebook, Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -41,9 +30,9 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-background border-t border-cream overflow-hidden">
+    <footer className="relative bg-background border-t border-border overflow-hidden">
       {/* Decorative Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#6F2F14] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/20 pointer-events-none" />
 
       <div className="container mx-auto px-6 pt-20 pb-10 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -70,7 +59,7 @@ export default function Footer() {
                 <Link
                   key={i}
                   href={social.href}
-                  className="size-10 rounded-xl bg-card/50 border border-cream flex items-center justify-center text-caramel hover:bg-cream hover:text-white hover:drop-shadow-[0_0_8px_rgba(192,133,82,0.4)] transition-all duration-300"
+                  className="size-10 rounded-xl bg-card/50 border border-border flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground hover:drop-shadow-[0_0_8px_rgba(192,133,82,0.4)] transition-all duration-300"
                 >
                   {social.icon}
                 </Link>
@@ -80,7 +69,7 @@ export default function Footer() {
 
           {/* Explore Links */}
           <div className="space-y-6">
-            <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-white">
+            <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-foreground">
               Explore
             </h4>
             <ul className="space-y-4">
@@ -88,7 +77,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-cream border-l-2 border-cream flex items-center gap-2 transition-colors group"
+                    className="text-sm text-muted-foreground hover:text-foreground border-l-2 border-border flex items-center gap-2 transition-colors group"
                   >
                     <span className="w-0 group-hover:w-4 h-[1px] bg-caramel transition-all duration-300" />
                     {link.name}
@@ -100,7 +89,7 @@ export default function Footer() {
 
           {/* Support Links */}
           <div className="space-y-6">
-            <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-white">
+            <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-foreground">
               Support
             </h4>
             <ul className="space-y-4">
@@ -108,7 +97,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-cream flex items-center gap-2 transition-colors group border-l-2 border-cream"
+                    className="text-sm text-muted-foreground hover:text-primary flex items-center gap-2 transition-colors group border-l-2 border-border"
                   >
                     <span className="w-0 group-hover:w-4 h-[1px] bg-caramel transition-all duration-300" />
                     {link.name}
@@ -120,22 +109,22 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div className="space-y-6">
-            <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-white">
+            <h4 className="text-[10px] uppercase tracking-[0.4em] font-black text-foreground">
               Drop Point
             </h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
-                <MapPin size={18} className="text-caramel shrink-0" />
+                <MapPin size={18} className="text-primary shrink-0" />
                 <span>Culinary District, Velvet Lane 123, Dhaka</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Mail size={18} className="text-caramel shrink-0" />
-                <span className="hover:text-cream transition-colors cursor-pointer">
+                <Mail size={18} className="text-primary shrink-0" />
+                <span className="hover:text-primary transition-colors cursor-pointer">
                   concierge@velvetbite.com
                 </span>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Phone size={18} className="text-caramel shrink-0" />
+                <Phone size={18} className="text-primary shrink-0" />
                 <span>+880 1234 567890</span>
               </li>
             </ul>
@@ -143,20 +132,20 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-10 border-t border-cream flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="pt-10 border-t border-border/10 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground/70 font-bold">
             © {currentYear} Velvet Bite Architecture • All Rights Reserved
           </p>
           <div className="flex gap-8">
             <Link
               href="/terms"
-              className="text-[10px] uppercase tracking-widest text-cream/80 hover:text-white/80 transition-colors font-bold"
+              className="text-[10px] uppercase tracking-widest text-muted-foreground/80 hover:text-foreground transition-colors font-bold"
             >
               Terms
             </Link>
             <Link
               href="/cookies"
-              className="text-[10px] uppercase tracking-widest text-cream/80 hover:text-white/80 transition-colors font-bold"
+              className="text-[10px] uppercase tracking-widest text-muted-foreground/80 hover:text-foreground transition-colors font-bold"
             >
               Cookies
             </Link>

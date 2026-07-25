@@ -38,7 +38,7 @@ export default function AdminProfile({
         </div>
 
         <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
-          <div className="size-36 rounded-full bg-gradient-to-tr from-primary to-amber-900 border-4 border-background shadow-2xl flex items-center justify-center text-4xl font-serif text-cream uppercase">
+          <div className="size-36 rounded-full bg-gradient-to-tr from-primary to-amber-900 border-4 border-background shadow-2xl flex items-center justify-center text-4xl font-serif text-primary-foreground uppercase">
             {user.image ? (
               <div className="relative size-36 rounded-full overflow-hidden">
                 <Image
@@ -56,7 +56,7 @@ export default function AdminProfile({
 
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
-              <h1 className="text-4xl font-serif font-bold text-cream tracking-tight">
+              <h1 className="text-4xl font-serif font-bold text-foreground tracking-tight">
                 {user.name}
               </h1>
               <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[10px] text-primary font-black uppercase tracking-widest">
@@ -64,7 +64,7 @@ export default function AdminProfile({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-cream/60">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-foreground/60">
               <div className="flex items-center gap-2">
                 <Mail size={14} className="text-primary" /> {user.email}
               </div>

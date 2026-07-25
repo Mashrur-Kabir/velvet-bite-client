@@ -45,7 +45,7 @@ export default function MealsFilterBar() {
       <select
         aria-label="Page size"
         onChange={handleLimitChange}
-        className="bg-transparent border rounded px-3 py-2 text-sm text-cream/90"
+        className="bg-transparent border rounded px-3 py-2 text-sm text-foreground/90"
       >
         <option value="12">12 / page</option>
         <option value="24">24 / page</option>

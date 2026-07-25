@@ -63,10 +63,10 @@ export default function MyOrdersComponent({
       {/* --- HEADER --- */}
       <motion.section
         variants={itemVariants}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-caramel/10 pb-8"
+        className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-primary/10 pb-8"
       >
         <div>
-          <h1 className="text-4xl mt-12 font-serif font-bold text-brownie dark:text-cream tracking-tight">
+          <h1 className="text-4xl mt-12 font-serif font-bold text-foreground tracking-tight">
             My Cravings
           </h1>
           <p className="text-muted-foreground mt-2 font-medium">
@@ -82,7 +82,7 @@ export default function MyOrdersComponent({
           </Badge>
           <Badge
             variant="outline"
-            className="px-5 py-2 rounded-full border-caramel/20 text-muted-foreground font-bold"
+            className="px-5 py-2 rounded-full border-primary/20 text-muted-foreground font-bold"
           >
             {pastOrders.length} Completed
           </Badge>
@@ -97,7 +97,7 @@ export default function MyOrdersComponent({
               <Timer className="size-5 text-amber-600" />
               <div className="absolute inset-0 size-5 bg-amber-600 blur-lg opacity-20 animate-pulse" />
             </div>
-            <h2 className="font-serif text-2xl font-bold text-brownie dark:text-cream">
+            <h2 className="font-serif text-2xl font-bold text-foreground">
               Happening Now
             </h2>
           </div>
@@ -106,25 +106,25 @@ export default function MyOrdersComponent({
             {activeOrders.map((order) => (
               <Card
                 key={order.id}
-                className="rounded-[2.5rem] border-caramel/10 bg-card/50 backdrop-blur-sm overflow-hidden shadow-premium-dark"
+                className="rounded-[2.5rem] border-primary/10 bg-card/50 backdrop-blur-sm overflow-hidden shadow-premium-dark"
               >
                 <CardContent className="p-0">
                   {/* Changed from Flex to Grid for perfect vertical alignment */}
                   <div className="grid grid-cols-1 lg:grid-cols-[224px_1fr]">
                     {/* --- SIDEBAR: CURRENT STAGE (Zero Gaps) --- */}
-                    <div className="bg-gradient-to-br from-[#2D1B16] to-[#1A0F0D] p-10 flex flex-col items-center justify-center text-cream border-b lg:border-b-0 lg:border-r border-caramel/5 h-full min-h-[220px]">
+                    <div className="bg-gradient-to-br from-card to-background p-10 flex flex-col items-center justify-center text-foreground border-b lg:border-b-0 lg:border-r border-primary/5 h-full min-h-[220px]">
                       <div className="relative mb-6">
-                        <Package className="size-12 text-caramel relative z-10" />
+                        <Package className="size-12 text-primary relative z-10" />
                         <motion.div
                           animate={{ scale: [1, 1.2, 1] }}
                           transition={{ repeat: Infinity, duration: 3 }}
-                          className="absolute inset-0 bg-caramel/20 blur-xl rounded-full"
+                          className="absolute inset-0 bg-primary/20 blur-xl rounded-full"
                         />
                       </div>
-                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-caramel/60 mb-1">
+                      <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary/60 mb-1">
                         Current Stage
                       </span>
-                      <span className="text-lg font-serif italic text-cream">
+                      <span className="text-lg font-serif italic text-foreground">
                         {order.status}
                       </span>
                     </div>

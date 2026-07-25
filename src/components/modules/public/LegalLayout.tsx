@@ -7,7 +7,7 @@ export default function LegalLayout({
 }: LegalPageProps) {
   return (
     <div className="max-w-3xl mx-auto py-20 space-y-12">
-      <header className="border-b border-caramel/10 pb-10">
+      <header className="border-b border-primary/10 pb-10">
         <h1 className="text-4xl font-serif font-bold text-cream mb-2">
           {title}
         </h1>

@@ -3,7 +3,7 @@ import { Utensils, ArrowRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#1A0F0D] flex items-center justify-center px-6">
+    <div className="min-h-screen bg-background flex items-center justify-center px-6">
       <div className="text-center space-y-12 relative">
         {/* Ambient Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-96 bg-primary/5 blur-[120px] -z-10" />
@@ -14,10 +14,10 @@ export default function NotFound() {
               <Utensils size={32} />
             </div>
           </div>
-          <h1 className="text-7xl md:text-9xl font-serif font-bold text-cream tracking-tighter opacity-20">
+          <h1 className="text-7xl md:text-9xl font-serif font-bold text-foreground tracking-tighter opacity-20">
             404
           </h1>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-cream -mt-16 md:-mt-24">
+          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground -mt-16 md:-mt-24">
             Asset <span className="text-primary italic">Not Found</span>
           </h2>
           <p className="text-cream/40 font-serif italic text-xl">

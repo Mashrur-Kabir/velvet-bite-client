@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Protocol" lastUpdated="February 04, 2026">
       <section className="space-y-6">
-        <h2 className="text-cream font-serif">1. Data Encryption</h2>
+        <h2 className="text-foreground font-serif">1. Data Encryption</h2>
         <p>
           Your culinary preferences and personal identity are protected under
           the

@@ -14,7 +14,7 @@ export default async function ProvidersPage() {
     );
 
   return (
-    <div className="min-h-screen bg-[#1A0F0D] py-20 px-6">
+    <div className="min-h-screen bg-background py-20 px-6">
       <div className="container mx-auto max-w-7xl">
         {/* --- NAVIGATION: FIXED HOVER PROTOCOL --- */}
         <div className="relative z-30 mb-10">
@@ -22,7 +22,7 @@ export default async function ProvidersPage() {
           {/* Wrap in a z-indexed relative container */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[12px] uppercase font-bold tracking-[0.3em] text-cream transition-all duration-500 ease-out group hover:text-primary"
+            className="inline-flex items-center gap-2 text-[12px] uppercase font-bold tracking-[0.3em] text-muted-foreground/70 transition-all duration-500 ease-out group hover:text-primary"
           >
             <ChevronLeft
               size={20}
@@ -41,8 +41,8 @@ export default async function ProvidersPage() {
           <div className="inline-block px-4 py-1 rounded-full border border-caramel/20 text-[10px] uppercase tracking-[0.3em] text-caramel font-bold">
             Our Master Chefs
           </div>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-cream tracking-tight">
-            Meet the <span className="text-caramel italic">Providers</span>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground tracking-tight">
+            Meet the <span className="text-primary italic">Providers</span>
           </h1>
         </header>
 

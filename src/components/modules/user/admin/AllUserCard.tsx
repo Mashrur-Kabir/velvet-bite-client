@@ -29,14 +29,14 @@ export default function AllUserCard({ user }: { user: IUser }) {
         </div>
 
         <div className="overflow-hidden">
-          <h4 className="text-xl font-serif font-bold text-cream group-hover:text-primary transition-colors truncate">
+          <h4 className="text-xl font-serif font-bold text-foreground group-hover:text-primary transition-colors truncate">
             {user.name}
           </h4>
-          <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase font-bold tracking-widest text-cream/40 mt-1">
+          <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase font-bold tracking-widest text-muted-foreground/40 mt-1">
             <span className="flex items-center gap-1">
               <Mail size={10} /> {user.email}
             </span>
-            <span className="text-cream/10 hidden sm:inline">|</span>
+            <span className="text-muted-foreground/10 hidden sm:inline">|</span>
             <span
               className={`px-2 py-0.5 rounded-md ${
                 user.status === "ACTIVE"
@@ -55,7 +55,7 @@ export default function AllUserCard({ user }: { user: IUser }) {
         {user.role === "CUSTOMER" && (
           <Link
             href={`/admin-dashboard/manage-users/reviews?userId=${user.id}`}
-            className="px-6 py-3 rounded-xl bg-background/50 border border-border/20 text-cream/60 text-[10px] uppercase font-bold tracking-widest flex items-center gap-2 hover:border-primary/40 hover:text-primary transition-all"
+            className="px-6 py-3 rounded-xl bg-background/50 border border-border/20 text-muted-foreground/60 text-[10px] uppercase font-bold tracking-widest flex items-center gap-2 hover:border-primary/40 hover:text-primary transition-all"
           >
             <MessageSquare size={14} /> Audit Reviews
           </Link>

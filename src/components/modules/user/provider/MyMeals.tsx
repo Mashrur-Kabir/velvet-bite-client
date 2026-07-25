@@ -46,7 +46,7 @@ export default function MyMeals({ meals }: { meals: IMeal[] }) {
                 className={`absolute top-4 right-4 p-3 rounded-2xl backdrop-blur-md border border-white/10 transition-all active:scale-90 ${
                   meal.isAvailable
                     ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/20"
-                    : "bg-rose-500/20 text-cream border-rose-500/20"
+                    : "bg-rose-500/20 text-foreground border-rose-500/20"
                 }`}
               >
                 {meal.isAvailable ? <Eye size={18} /> : <EyeOff size={18} />}
@@ -55,7 +55,7 @@ export default function MyMeals({ meals }: { meals: IMeal[] }) {
 
             <div className="p-8 space-y-4">
               <div className="flex justify-between items-start">
-                <h3 className="text-xl font-serif font-bold text-cream group-hover:text-primary transition-colors truncate pr-2">
+                <h3 className="text-xl font-serif font-bold text-foreground group-hover:text-primary transition-colors truncate pr-2">
                   {meal.name}
                 </h3>
                 <p className="text-xl font-bold text-primary shrink-0">

@@ -36,7 +36,7 @@ export default function ProviderProfile({
 
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 relative z-10">
           <div className="size-44 rounded-[2.5rem] bg-background/80 border border-primary/20 p-1.5 shadow-inner group">
-            <div className="size-full rounded-[2.2rem] bg-gradient-to-tr from-primary to-amber-900 flex items-center justify-center text-6xl font-serif text-cream uppercase shadow-lg group-hover:scale-105 transition-transform duration-700">
+            <div className="size-full rounded-[2.2rem] bg-gradient-to-tr from-primary to-amber-900 flex items-center justify-center text-6xl font-serif text-primary-foreground uppercase shadow-lg group-hover:scale-105 transition-transform duration-700">
               {provider.name.charAt(0)}
             </div>
           </div>
@@ -44,20 +44,20 @@ export default function ProviderProfile({
           <div className="flex-1 space-y-6 text-center lg:text-left">
             <div>
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-2">
-                <h1 className="text-5xl font-serif font-bold text-cream tracking-tight">
+                <h1 className="text-5xl font-serif font-bold text-foreground tracking-tight">
                   {provider.name}
                 </h1>
                 <div className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-[10px] text-primary font-black tracking-widest uppercase flex items-center gap-2">
                   <ShieldCheck size={14} /> Verified Provider
                 </div>
               </div>
-              <p className="text-cream/40 font-serif italic text-lg max-w-xl">
+              <p className="text-foreground/40 font-serif italic text-lg max-w-xl">
                 {provider.description}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-12 pt-6 border-t border-cream/5">
-              <div className="flex items-center gap-3 text-cream/60">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-12 pt-6 border-t border-border/5">
+              <div className="flex items-center gap-3 text-foreground/60">
                 <Mail size={16} className="text-primary/60" />
                 <span className="text-sm font-medium">{user.email}</span>
               </div>

@@ -22,7 +22,7 @@ export const TrendingMealCard = ({ meal }: { meal: IMeal }) => {
         y: -10,
         transition: { type: "spring", stiffness: 400, damping: 25 },
       }}
-      className="group relative bg-card/40 backdrop-blur-md border border-border/40 rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-colors duration-500 shadow-premium-dark"
+      className="group relative bg-card/40 backdrop-blur-md border border-border/40 rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-colors duration-500 shadow-xl shadow-border/20"
     >
       {/* --- VISUAL ANCHOR: Added will-change to prevent zoom jitter --- */}
       <div className="relative h-64 w-full overflow-hidden rounded-t-[2.5rem]">
@@ -37,7 +37,7 @@ export const TrendingMealCard = ({ meal }: { meal: IMeal }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-80 pointer-events-none" />
 
         {/* Category Badge */}
-        <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-black uppercase tracking-widest text-cream shadow-2xl">
+        <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-background/70 backdrop-blur-md border border-border/30 text-[10px] font-black uppercase tracking-widest text-foreground shadow-lg">
           {meal.category?.name}
         </div>
 
@@ -54,7 +54,7 @@ export const TrendingMealCard = ({ meal }: { meal: IMeal }) => {
       <div className="p-8 space-y-6">
         <div className="space-y-2">
           <div className="flex justify-between items-start gap-4">
-            <h3 className="text-2xl font-serif font-bold text-cream group-hover:text-primary transition-colors duration-500 line-clamp-1">
+            <h3 className="text-2xl font-serif font-bold text-foreground group-hover:text-primary transition-colors duration-500 line-clamp-1">
               {meal.name}
             </h3>
             <Link
@@ -68,19 +68,19 @@ export const TrendingMealCard = ({ meal }: { meal: IMeal }) => {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 text-cream/40 text-[10px] uppercase font-bold tracking-[0.2em]">
+          <div className="flex items-center gap-2 text-muted-foreground/60 text-[10px] uppercase font-bold tracking-[0.2em]">
             <ChefHat size={12} className="text-primary/60" />
             <span>{meal.provider?.name}</span>
           </div>
         </div>
 
-        <p className="text-sm text-cream/60 line-clamp-2 italic font-serif leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+        <p className="text-sm text-muted-foreground/60 line-clamp-2 italic font-serif leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity duration-500">
           “{meal.description}”
         </p>
 
         <div className="pt-6 border-t border-white/5 flex items-center justify-between">
           <div className="flex flex-col">
-            <span className="text-[9px] uppercase font-black tracking-[0.3em] text-cream/30">
+            <span className="text-[9px] uppercase font-black tracking-[0.3em] text-muted-foreground/30">
               Price
             </span>
             <span className="text-2xl font-bold text-primary font-serif tracking-tight">
@@ -90,7 +90,7 @@ export const TrendingMealCard = ({ meal }: { meal: IMeal }) => {
 
           <Link
             href={`/meals/${meal.id}`}
-            className="px-6 py-3 rounded-xl bg-background/50 border border-border/40 text-cream/60 text-[10px] font-black uppercase tracking-[0.2em] hover:border-primary/40 hover:text-primary transition-all duration-500 shadow-sm"
+            className="px-6 py-3 rounded-xl bg-card/80 border border-border/40 text-muted-foreground/70 text-[10px] font-black uppercase tracking-[0.2em] hover:border-primary/40 hover:text-primary transition-all duration-500 shadow-sm"
           >
             Inspect Details
           </Link>

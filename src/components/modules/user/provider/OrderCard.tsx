@@ -14,7 +14,7 @@ export default function OrderCard({ order }: { order: IOrder }) {
       {/* --- HEADER SECTION --- */}
       <div className="flex justify-between items-start border-b border-border/20 pb-6">
         <div className="space-y-1">
-          <h2 className="text-3xl font-serif font-bold text-cream">
+          <h2 className="text-3xl font-serif font-bold text-foreground">
             Order Ref: {order.id.slice(-6).toUpperCase()}
           </h2>
           <div className="flex items-center gap-2">
@@ -42,10 +42,10 @@ export default function OrderCard({ order }: { order: IOrder }) {
               <User size={14} className="text-primary" /> Customer Brief
             </h3>
             <div className="p-6 bg-background/50 rounded-3xl border border-border/20 group hover:border-primary/30 transition-colors duration-500">
-              <p className="text-lg font-serif text-cream">
+              <p className="text-lg font-serif text-foreground">
                 {order.customer?.name || "Anonymous Partner"}
               </p>
-              <p className="text-sm text-cream/40 italic">
+              <p className="text-sm text-foreground/40 italic">
                 {order.customer?.email || "No email provided"}
               </p>
             </div>

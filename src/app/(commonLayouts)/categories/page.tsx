@@ -15,12 +15,12 @@ export default async function CategoriesPage() {
     );
 
   return (
-    <div className="min-h-screen bg-[#1A0F0D] py-32 px-6 overflow-hidden">
+    <div className="min-h-screen bg-background py-32 px-6 overflow-hidden">
       <div className="container mx-auto max-w-7xl relative">
         {/* Changed -top-16 to -top-10 or -top-12 to stay within visible range */}
         <Link
           href="/"
-          className="absolute -top-12 left-0 flex items-center gap-2 text-[12px] uppercase font-bold tracking-[0.3em] text-cream/50 hover:text-cream transition-colors group z-20"
+          className="absolute -top-12 left-0 flex items-center gap-2 text-[12px] uppercase font-bold tracking-[0.3em] text-muted-foreground/70 hover:text-foreground transition-colors group z-20"
         >
           <ChevronLeft
             size={20}
@@ -36,8 +36,8 @@ export default async function CategoriesPage() {
             Curated Menus
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-serif font-bold text-cream tracking-tighter duration-1000 delay-150 animate-in fade-in slide-in-from-bottom-6 fill-mode-both">
-            Choose your <span className="text-amber-700 italic">Flavor</span>
+          <h1 className="text-5xl md:text-8xl font-serif font-bold text-foreground tracking-tighter duration-1000 delay-150 animate-in fade-in slide-in-from-bottom-6 fill-mode-both">
+            Choose your <span className="text-primary italic">Flavor</span>
           </h1>
 
           <div className="h-px w-24 bg-gradient-to-r from-transparent via-caramel/30 to-transparent mx-auto duration-1000 delay-300 animate-in fade-in zoom-in-x-50 fill-mode-both" />

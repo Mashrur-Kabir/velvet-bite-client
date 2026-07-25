@@ -46,23 +46,23 @@ export default function ReviewCard({ mealName, mealId }: ReviewCardProps) {
   });
 
   return (
-    <Card className="border-caramel/10 bg-[#2D1B16]/60 backdrop-blur-xl rounded-[3rem] overflow-hidden shadow-premium-dark">
+    <Card className="border-primary/10 bg-card/60 backdrop-blur-xl rounded-[3rem] overflow-hidden shadow-premium-dark">
       <CardContent className="p-12 space-y-10">
         <button
           onClick={() => router.back()}
-          className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-caramel/40 hover:text-caramel transition-all duration-500"
+          className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-primary/40 hover:text-primary transition-all duration-500"
         >
-          <div className="p-3 rounded-full border border-caramel/10 group-hover:border-cream/70 group-hover:-translate-x-1 transition-all">
+          <div className="p-3 rounded-full border border-primary/10 group-hover:border-foreground/70 group-hover:-translate-x-1 transition-all">
             <ArrowLeft size={12} />
           </div>
           Return to Archives
         </button>
 
         <header className="text-center">
-          <h2 className="text-3xl font-serif font-bold text-cream mb-2">
+          <h2 className="text-3xl font-serif font-bold text-foreground mb-2">
             Taste <span className="text-primary italic">Reflection</span>
           </h2>
-          <p className="text-cream text-[10px] uppercase tracking-[0.3em] font-semibold cursor-pointer transition-all duration-500 hover:text-caramel hover:drop-shadow-[0_0_8px_rgba(192,133,82,0.6)]">
+          <p className="text-foreground text-[10px] uppercase tracking-[0.3em] font-semibold cursor-pointer transition-all duration-500 hover:text-primary hover:drop-shadow-[0_0_8px_rgba(var(--color-primary)/0.6)]">
             Reviewing: {mealName}
           </p>
         </header>
@@ -89,7 +89,7 @@ export default function ReviewCard({ mealName, mealId }: ReviewCardProps) {
                     "transition-all duration-300",
                     (hoveredStar || form.state.values.rating) >= star
                       ? "fill-primary text-primary scale-110"
-                      : "text-cream/20",
+                      : "text-foreground/20",
                   )}
                 />
               </button>
@@ -103,7 +103,7 @@ export default function ReviewCard({ mealName, mealId }: ReviewCardProps) {
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
                   placeholder={`Describe your experience with ${mealName}...`}
-                  className="bg-black/20 border-caramel/10 rounded-[2rem] min-h-[160px] p-6 focus:border-caramel/40 text-cream resize-none transition-all"
+                  className="bg-background/10 border-primary/10 rounded-[2rem] min-h-[160px] p-6 focus:border-primary/40 text-foreground resize-none transition-all"
                 />
               </div>
             )}
@@ -111,7 +111,7 @@ export default function ReviewCard({ mealName, mealId }: ReviewCardProps) {
 
           <Button
             type="submit"
-            className="w-full h-16 bg-primary hover:bg-caramel text-white text-lg font-bold rounded-2xl transition-all flex gap-3 group"
+            className="w-full h-16 bg-primary hover:bg-primary/90 text-white text-lg font-bold rounded-2xl transition-all flex gap-3 group"
           >
             Submit Reflection
             <Send

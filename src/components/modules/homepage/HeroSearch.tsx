@@ -28,19 +28,19 @@ export function HeroSearch() {
     <form
       onSubmit={handleSearch}
       className={cn(
-        "mx-auto flex w-full max-w-2xl items-center gap-2 rounded-full bg-white/10 p-2 backdrop-blur-xl border border-white/20 shadow-2xl",
+        "mx-auto flex w-full max-w-2xl items-center gap-2 rounded-full bg-card/30 p-2 backdrop-blur-xl border border-border/30 shadow-lg",
         "focus-within:border-primary/50 transition-all duration-500",
         "h-[72px] transform-gpu",
       )}
     >
       <div className="flex flex-1 items-center px-4">
-        <Search className="mr-2 size-5 text-[#F3E9DC]/60 shrink-0" />
+        <Search className="mr-2 size-5 text-muted-foreground/70 shrink-0" />
         <Input
           value={term}
           onChange={(e) => setTerm(e.target.value)}
           autoComplete="off"
           placeholder="Search for meals..."
-          className="border-none bg-transparent text-[#F3E9DC] placeholder:text-[#F3E9DC]/60 focus-visible:ring-0 text-lg h-full"
+          className="border-none bg-transparent text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-0 text-lg h-full"
         />
       </div>
 

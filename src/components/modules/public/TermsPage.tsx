@@ -6,7 +6,7 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of Service" lastUpdated="February 04, 2026">
       <section className="space-y-6">
-        <h2 className="text-cream font-serif">1. Menu Pricing</h2>
+        <h2 className="text-foreground font-serif">1. Menu Pricing</h2>
         <p>
           By placing an order, you agree to the “Pricing” listed. All
           transactions are final once your orders reach the preparation stage.

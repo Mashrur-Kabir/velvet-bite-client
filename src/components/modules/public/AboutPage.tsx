@@ -28,7 +28,7 @@ export default function AboutPage() {
       <section className="text-center space-y-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 mb-12 text-[12px] uppercase font-bold tracking-[0.3em] text-cream/40 hover:text-cream transition-all duration-300 group animate-metadata"
+          className="inline-flex items-center gap-2 mb-12 text-[12px] uppercase font-bold tracking-[0.3em] text-muted-foreground/40 hover:text-foreground transition-all duration-300 group animate-metadata"
         >
           <ChevronLeft
             size={20}
@@ -39,9 +39,9 @@ export default function AboutPage() {
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-6xl font-serif font-bold text-cream"
+          className="text-6xl font-serif font-bold text-foreground"
         >
-          Our <span className="text-caramel italic">Mission</span>
+          Our <span className="text-primary italic">Mission</span>
         </motion.h1>
         <p className="max-w-2xl mx-auto text-muted-foreground leading-relaxed italic font-serif">
           “Redefining the foodie experience through precision, elegance, and
@@ -59,7 +59,7 @@ export default function AboutPage() {
             <div className="size-12 mx-auto bg-caramel/10 rounded-2xl flex items-center justify-center text-caramel">
               {v.icon}
             </div>
-            <h3 className="text-xl font-bold text-cream">{v.title}</h3>
+            <h3 className="text-xl font-bold text-foreground">{v.title}</h3>
             <p className="text-sm text-muted-foreground">{v.desc}</p>
           </motion.div>
         ))}
