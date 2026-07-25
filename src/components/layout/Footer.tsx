@@ -11,6 +11,8 @@ import {
   MapPin,
   Phone,
   ArrowUpRight,
+  Github,
+  Linkedin,
 } from "lucide-react";
 
 export default function Footer() {
@@ -31,8 +33,11 @@ export default function Footer() {
 
   const socialLinks = [
     { icon: <Facebook size={18} />, href: "#" },
-    { icon: <Instagram size={18} />, href: "#" },
-    { icon: <Twitter size={18} />, href: "#" },
+    {
+      icon: <Linkedin size={18} />,
+      href: "https://www.linkedin.com/in/md-mashrurkabir9551",
+    },
+    { icon: <Github size={18} />, href: "https://github.com/Mashrur-Kabir" },
   ];
 
   return (

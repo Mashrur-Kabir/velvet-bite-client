@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+#github instructions
+.github
+
 # production
 /build
 

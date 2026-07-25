@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Facebook, Loader2 } from "lucide-react";
 
 // 1. Logic Harmony: Define the Login Schema
 const loginSchema = z.object({
@@ -22,6 +22,17 @@ const loginSchema = z.object({
 
 export function LoginForm() {
   const router = useRouter();
+
+  const DEMO_ACCOUNTS = {
+    admin: {
+      email: "velvetadmin@gmail.com",
+      password: "admin123",
+    },
+    user: {
+      email: "hashmonster767@gmail.com",
+      password: "123ertyu",
+    },
+  };
 
   // 2. Logic Harmony: Initialize TanStack Form
   const form = useForm({
@@ -73,10 +84,30 @@ export function LoginForm() {
     },
   });
 
+  const fillDemoCredentials = (role: keyof typeof DEMO_ACCOUNTS) => {
+    form.setFieldValue("email", DEMO_ACCOUNTS[role].email);
+    form.setFieldValue("password", DEMO_ACCOUNTS[role].password);
+
+    toast.success(
+      `${role === "admin" ? "Admin" : "User"} demo credentials loaded.`,
+    );
+  };
+
   const handleGoogleLogin = async () => {
     try {
       await authClient.signIn.social({
         provider: "google",
+        callbackURL: "/",
+      });
+    } catch (error) {
+      toast.error(`Kitchen uplink failed:\n${error}`);
+    }
+  };
+
+  const handleFacebookLogin = async () => {
+    try {
+      await authClient.signIn.social({
+        provider: "facebook",
         callbackURL: "/",
       });
     } catch (error) {
@@ -109,6 +140,37 @@ export function LoginForm() {
             }}
           >
             <CardContent className="space-y-6 pt-10">
+              {/* Demo Login */}
+              <div className="space-y-3 rounded-2xl border border-dashed border-accent/20 bg-muted/30 p-4">
+                <p className="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Demo Login
+                </p>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => fillDemoCredentials("admin")}
+                    className="rounded-xl"
+                  >
+                    Fill Admin
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => fillDemoCredentials("user")}
+                    className="rounded-xl"
+                  >
+                    Fill User
+                  </Button>
+                </div>
+
+                <p className="text-center text-xs text-muted-foreground">
+                  Click a role to auto-fill credentials, then press{" "}
+                  <span className="font-semibold">Sign In</span>.
+                </p>
+              </div>
               {/* Email Field */}
               <form.Field name="email">
                 {(field) => (
@@ -216,6 +278,18 @@ export function LoginForm() {
                 </svg>
                 <span className="font-semibold tracking-wide text-sm">
                   Continue with Google
+                </span>
+              </Button>
+
+              <Button
+                onClick={handleFacebookLogin}
+                variant="outline"
+                type="button"
+                className="w-full h-14 border-accent/10 bg-cream text-primary-foreground hover:bg-primary-foreground/80 hover:border-cream/40 hover:text-white/90 rounded-2xl transition-all duration-500 flex items-center justify-center gap-3 group"
+              >
+                <Facebook className="size-4 group-hover:scale-110 transition-transform" />
+                <span className="font-semibold tracking-wide text-sm">
+                  Continue with Facebook
                 </span>
               </Button>
 

@@ -123,7 +123,7 @@ export default async function MealsPage({ searchParams }: Props) {
           {/* --- MAIN: MEALS GRID --- */}
           <main className="lg:col-span-9">
             {meals.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-stretch">
                 {meals.map((meal) => (
                   <MealCard key={meal.id} meal={meal} />
                 ))}

@@ -11,7 +11,10 @@ import {
   LogOut,
   ClipboardList,
   Beef,
+  Sun,
+  Moon,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import {
   Accordion,
@@ -55,6 +58,7 @@ const Navbar = ({ className }: { className?: string }) => {
   const isMounted = useMounted();
   const router = useRouter();
   const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
 
   const { data: session } = authClient.useSession();
   const user = session?.user;
@@ -221,6 +225,23 @@ const Navbar = ({ className }: { className?: string }) => {
         </div>
 
         <div className="flex items-center gap-3">
+          {isMounted && (
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
+              className="rounded-xl border-caramel/20"
+              aria-label="Toggle theme"
+            >
+              {resolvedTheme === "dark" ? (
+                <Sun className="size-5" />
+              ) : (
+                <Moon className="size-5" />
+              )}
+            </Button>
+          )}
           <nav className="hidden lg:flex items-center gap-3">
             {!user ? (
               <AuthButtons />

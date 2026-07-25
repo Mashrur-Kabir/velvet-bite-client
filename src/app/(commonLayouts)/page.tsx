@@ -35,7 +35,7 @@ export default async function Home() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative flex min-h-[90vh] items-center justify-center px-6 py-20">
+      <section className="relative flex min-h-[70vh] items-center justify-center px-6 py-20">
         <div className="absolute inset-0 z-0">
           <Image
             src="/assets/images/home/homeWallpaper.png"
